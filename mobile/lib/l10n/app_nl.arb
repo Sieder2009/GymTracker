@@ -443,8 +443,7 @@
   "labelArm": "Arm",
   "labelThigh": "Dijbeen",
   "labelCalf": "Kuit",
-  "titleBodyShape": "Jouw vorm",
-  "captionBodyShapeApprox": "Bij benadering, gebaseerd op de trend van je eigen metingen — geen precieze lichaamsscan.",
+  "captionBodyShapeApprox": "Bij benadering, op basis van lengte en gewicht. Groene lijn: richtwaarde voor je lengte.",
   "achievementPathTotalSets": "Totaal aantal sets",
   "achievementPathTotalWorkoutMinutes": "Trainingstijd",
   "achievementPathDistinctExercises": "Oefeningsvariatie",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Meer opties",
   "hintMoreOptions": "Notitie, per kant, spieractivatie",
   "labelNote": "Notitie",
-  "actionAdd": "Toevoegen"
+  "actionAdd": "Toevoegen",
+  "labelHeight": "Lengte",
+  "sideLeftShort": "L",
+  "sideRightShort": "R",
+  "infoMeasureBothSides": "Waarden in cm. Meet arm, dijbeen en kuit aan beide kanten.",
+  "errorMeasureBothSides": "Vul beide kanten in",
+  "hintBodyHeightWeight": "Vul lengte en gewicht in om je figuur te zien.",
+  "hintTrendNeedsMore": "Het verloop verschijnt na je volgende meting."
 }

@@ -443,8 +443,7 @@
   "labelArm": "Рука",
   "labelThigh": "Бедро",
   "labelCalf": "Голень",
-  "titleBodyShape": "Ваша форма",
-  "captionBodyShapeApprox": "Приблизительно, на основе динамики ваших собственных замеров — не точное сканирование тела.",
+  "captionBodyShapeApprox": "Приблизительно, по росту и весу. Зелёная линия — ориентир для вашего роста.",
   "achievementPathTotalSets": "Всего подходов",
   "achievementPathTotalWorkoutMinutes": "Время тренировок",
   "achievementPathDistinctExercises": "Разнообразие упражнений",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Ещё параметры",
   "hintMoreOptions": "Заметка, по сторонам, активация мышц",
   "labelNote": "Заметка",
-  "actionAdd": "Добавить"
+  "actionAdd": "Добавить",
+  "labelHeight": "Рост",
+  "sideLeftShort": "Л",
+  "sideRightShort": "П",
+  "infoMeasureBothSides": "Значения в см. Измеряйте руку, бедро и голень с обеих сторон.",
+  "errorMeasureBothSides": "Введите обе стороны",
+  "hintBodyHeightWeight": "Введите рост и вес, чтобы увидеть свою фигуру.",
+  "hintTrendNeedsMore": "Динамика появится после следующего замера."
 }

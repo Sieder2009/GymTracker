@@ -443,8 +443,7 @@
   "labelArm": "Bras",
   "labelThigh": "Cuisse",
   "labelCalf": "Mollet",
-  "titleBodyShape": "Ta silhouette",
-  "captionBodyShapeApprox": "Approximatif, basé sur la tendance de tes propres mesures — pas un scan corporel précis.",
+  "captionBodyShapeApprox": "Approximatif, selon la taille et le poids. Ligne verte : repère pour ta taille.",
   "achievementPathTotalSets": "Séries totales",
   "achievementPathTotalWorkoutMinutes": "Temps d'entraînement",
   "achievementPathDistinctExercises": "Variété d'exercices",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Plus d'options",
   "hintMoreOptions": "Note, par côté, activation musculaire",
   "labelNote": "Note",
-  "actionAdd": "Ajouter"
+  "actionAdd": "Ajouter",
+  "labelHeight": "Stature",
+  "sideLeftShort": "G",
+  "sideRightShort": "D",
+  "infoMeasureBothSides": "Valeurs en cm. Mesure le bras, la cuisse et le mollet des deux côtés.",
+  "errorMeasureBothSides": "Saisis les deux côtés",
+  "hintBodyHeightWeight": "Saisis ta taille et ton poids pour voir ta silhouette.",
+  "hintTrendNeedsMore": "L'évolution apparaît après ta prochaine mesure."
 }

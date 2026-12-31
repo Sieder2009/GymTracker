@@ -38,6 +38,13 @@ const String tBodyWeightEntries = 'body_weight_entries';
 const String tGymPhotos = 'gym_photos';
 const String tBodyMeasurementEntries = 'body_measurement_entries';
 
+/// The value columns of [tBodyMeasurementEntries]; the last six came with the
+/// left and right sides, so older tables get them added.
+const List<String> _kMeasurementColumns = [
+  'chestCm', 'waistCm', 'hipsCm', 'armCm', 'thighCm', 'calfCm', //
+  'armLeftCm', 'armRightCm', 'thighLeftCm', 'thighRightCm', 'calfLeftCm', 'calfRightCm',
+];
+
 // The pre-2.8 kv keys these tables replace. Kept as constants because
 // they're still meaningful in two places: [exportAll]/[importAll] use the
 // exact same names as the backup format's key names (so a backup stays
@@ -203,16 +210,22 @@ class StorageService {
       CREATE TABLE IF NOT EXISTS $tBodyMeasurementEntries(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         date TEXT NOT NULL,
-        chestCm REAL,
-        waistCm REAL,
-        hipsCm REAL,
-        armCm REAL,
-        thighCm REAL,
-        calfCm REAL
+        ${_kMeasurementColumns.map((c) => '$c REAL').join(', ')}
       )
     ''');
+    await _addMissingColumns(db, tBodyMeasurementEntries, _kMeasurementColumns);
     await db.execute(
         'CREATE INDEX IF NOT EXISTS idx_body_measurement_date ON $tBodyMeasurementEntries(date)');
+  }
+
+  /// Gives an older install's [table] the [columns] it lacks. Only those:
+  /// `ALTER TABLE` for an existing one throws, and [create] would answer that
+  /// with an empty storage that saves nothing.
+  static Future<void> _addMissingColumns(Database db, String table, List<String> columns) async {
+    final existing = {for (final row in await db.rawQuery('PRAGMA table_info($table)')) row['name']};
+    for (final column in columns) {
+      if (!existing.contains(column)) await db.execute('ALTER TABLE $table ADD COLUMN $column REAL');
+    }
   }
 
   String? readString(String key) => _cache[key];
@@ -403,12 +416,7 @@ class StorageService {
       forceReplace: forceReplace,
       toRow: (e) => {
         'date': e['date'] as String,
-        'chestCm': (e['chestCm'] as num?)?.toDouble(),
-        'waistCm': (e['waistCm'] as num?)?.toDouble(),
-        'hipsCm': (e['hipsCm'] as num?)?.toDouble(),
-        'armCm': (e['armCm'] as num?)?.toDouble(),
-        'thighCm': (e['thighCm'] as num?)?.toDouble(),
-        'calfCm': (e['calfCm'] as num?)?.toDouble(),
+        for (final column in _kMeasurementColumns) column: (e[column] as num?)?.toDouble(),
       },
     );
   }

@@ -443,8 +443,7 @@
   "labelArm": "Braço",
   "labelThigh": "Coxa",
   "labelCalf": "Gémeo",
-  "titleBodyShape": "A tua forma",
-  "captionBodyShapeApprox": "Aproximado, baseado na tendência das tuas próprias medidas — não é uma leitura corporal precisa.",
+  "captionBodyShapeApprox": "Aproximado, com base na altura e no peso. Linha verde: referência para a sua altura.",
   "achievementPathTotalSets": "Séries totais",
   "achievementPathTotalWorkoutMinutes": "Tempo de treino",
   "achievementPathDistinctExercises": "Variedade de exercícios",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Mais opções",
   "hintMoreOptions": "Nota, por lado, ativação muscular",
   "labelNote": "Nota",
-  "actionAdd": "Adicionar"
+  "actionAdd": "Adicionar",
+  "labelHeight": "Altura",
+  "sideLeftShort": "E",
+  "sideRightShort": "D",
+  "infoMeasureBothSides": "Valores em cm. Meça braço, coxa e gémeo dos dois lados.",
+  "errorMeasureBothSides": "Informe os dois lados",
+  "hintBodyHeightWeight": "Informe altura e peso para ver sua silhueta.",
+  "hintTrendNeedsMore": "A evolução aparece depois da próxima medição."
 }

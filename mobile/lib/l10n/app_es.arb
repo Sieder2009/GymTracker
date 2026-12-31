@@ -443,8 +443,7 @@
   "labelArm": "Brazo",
   "labelThigh": "Muslo",
   "labelCalf": "Pantorrilla",
-  "titleBodyShape": "Tu forma",
-  "captionBodyShapeApprox": "Aproximado, basado en la tendencia de tus propias medidas — no es un escaneo corporal preciso.",
+  "captionBodyShapeApprox": "Aproximado, según altura y peso. Línea verde: referencia para tu altura.",
   "achievementPathTotalSets": "Series totales",
   "achievementPathTotalWorkoutMinutes": "Tiempo de entrenamiento",
   "achievementPathDistinctExercises": "Variedad de ejercicios",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Más opciones",
   "hintMoreOptions": "Nota, por lado, activación muscular",
   "labelNote": "Nota",
-  "actionAdd": "Añadir"
+  "actionAdd": "Añadir",
+  "labelHeight": "Altura",
+  "sideLeftShort": "I",
+  "sideRightShort": "D",
+  "infoMeasureBothSides": "Valores en cm. Mide brazo, muslo y pantorrilla en los dos lados.",
+  "errorMeasureBothSides": "Introduce los dos lados",
+  "hintBodyHeightWeight": "Introduce tu altura y tu peso para ver tu figura.",
+  "hintTrendNeedsMore": "La evolución aparece tras tu próxima medición."
 }

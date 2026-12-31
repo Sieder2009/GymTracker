@@ -443,8 +443,7 @@
   "labelArm": "Ramię",
   "labelThigh": "Udo",
   "labelCalf": "Łydka",
-  "titleBodyShape": "Twoja sylwetka",
-  "captionBodyShapeApprox": "Przybliżone, na podstawie trendu Twoich własnych pomiarów — nie jest to precyzyjny skan ciała.",
+  "captionBodyShapeApprox": "W przybliżeniu, na podstawie wzrostu i wagi. Zielona linia: punkt odniesienia dla twojego wzrostu.",
   "achievementPathTotalSets": "Łączna liczba serii",
   "achievementPathTotalWorkoutMinutes": "Czas treningu",
   "achievementPathDistinctExercises": "Różnorodność ćwiczeń",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Więcej opcji",
   "hintMoreOptions": "Notatka, na stronę, aktywacja mięśni",
   "labelNote": "Notatka",
-  "actionAdd": "Dodaj"
+  "actionAdd": "Dodaj",
+  "labelHeight": "Wzrost",
+  "sideLeftShort": "L",
+  "sideRightShort": "P",
+  "infoMeasureBothSides": "Wartości w cm. Mierz ramię, udo i łydkę po obu stronach.",
+  "errorMeasureBothSides": "Wpisz obie strony",
+  "hintBodyHeightWeight": "Wpisz wzrost i wagę, aby zobaczyć swoją sylwetkę.",
+  "hintTrendNeedsMore": "Przebieg pojawi się po następnym pomiarze."
 }

@@ -784,8 +784,7 @@
   "labelArm": "Arm",
   "labelThigh": "Thigh",
   "labelCalf": "Calf",
-  "titleBodyShape": "Your Shape",
-  "captionBodyShapeApprox": "Approximate, based on your own measurement trend — not a precise body scan.",
+  "captionBodyShapeApprox": "Approximate, from height and weight. Green line: reference for your height.",
   "achievementPathTotalSets": "Total sets",
   "achievementPathTotalWorkoutMinutes": "Training time",
   "achievementPathDistinctExercises": "Exercise variety",
@@ -1209,5 +1208,12 @@
   "sectionMoreOptions": "More options",
   "hintMoreOptions": "Note, per side, muscle activation",
   "labelNote": "Note",
-  "actionAdd": "Add"
+  "actionAdd": "Add",
+  "labelHeight": "Height",
+  "sideLeftShort": "L",
+  "sideRightShort": "R",
+  "infoMeasureBothSides": "Values in cm. Measure arm, thigh and calf on both sides.",
+  "errorMeasureBothSides": "Please enter both sides",
+  "hintBodyHeightWeight": "Enter height and weight to see your figure.",
+  "hintTrendNeedsMore": "The trend appears after your next measurement."
 }

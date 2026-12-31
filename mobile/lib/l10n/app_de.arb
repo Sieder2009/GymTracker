@@ -477,8 +477,7 @@
   "labelArm": "Arm",
   "labelThigh": "Oberschenkel",
   "labelCalf": "Wade",
-  "titleBodyShape": "Deine Form",
-  "captionBodyShapeApprox": "Ungefähre Darstellung basierend auf deinem eigenen Messverlauf — kein präziser Körperscan.",
+  "captionBodyShapeApprox": "Ungefähr, nach Größe und Gewicht. Grüne Linie: Richtwert für deine Größe.",
   "achievementPathTotalSets": "Sätze insgesamt",
   "achievementPathTotalWorkoutMinutes": "Trainingszeit",
   "achievementPathDistinctExercises": "Übungsvielfalt",
@@ -730,5 +729,12 @@
   "sectionMoreOptions": "Weitere Optionen",
   "hintMoreOptions": "Notiz, einseitig, Muskelaktivierung",
   "labelNote": "Notiz",
-  "actionAdd": "Hinzufügen"
+  "actionAdd": "Hinzufügen",
+  "labelHeight": "Größe",
+  "sideLeftShort": "L",
+  "sideRightShort": "R",
+  "infoMeasureBothSides": "Werte in cm. Arm, Oberschenkel und Wade immer links und rechts messen.",
+  "errorMeasureBothSides": "Bitte beide Seiten eintragen",
+  "hintBodyHeightWeight": "Trag Größe und Gewicht ein, um deine Figur zu sehen.",
+  "hintTrendNeedsMore": "Der Verlauf erscheint nach deiner nächsten Messung."
 }

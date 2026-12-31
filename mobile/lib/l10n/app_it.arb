@@ -443,8 +443,7 @@
   "labelArm": "Braccio",
   "labelThigh": "Coscia",
   "labelCalf": "Polpaccio",
-  "titleBodyShape": "La tua forma",
-  "captionBodyShapeApprox": "Approssimativo, basato sull'andamento delle tue misurazioni — non una scansione corporea precisa.",
+  "captionBodyShapeApprox": "Approssimativo, in base ad altezza e peso. Linea verde: riferimento per la tua altezza.",
   "achievementPathTotalSets": "Serie totali",
   "achievementPathTotalWorkoutMinutes": "Tempo di allenamento",
   "achievementPathDistinctExercises": "Varietà di esercizi",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Altre opzioni",
   "hintMoreOptions": "Nota, per lato, attivazione muscolare",
   "labelNote": "Nota",
-  "actionAdd": "Aggiungi"
+  "actionAdd": "Aggiungi",
+  "labelHeight": "Altezza",
+  "sideLeftShort": "S",
+  "sideRightShort": "D",
+  "infoMeasureBothSides": "Valori in cm. Misura braccio, coscia e polpaccio su entrambi i lati.",
+  "errorMeasureBothSides": "Inserisci entrambi i lati",
+  "hintBodyHeightWeight": "Inserisci altezza e peso per vedere la tua figura.",
+  "hintTrendNeedsMore": "L'andamento compare dopo la prossima misurazione."
 }

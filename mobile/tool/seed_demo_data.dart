@@ -265,11 +265,15 @@ Future<void> main(List<String> args) async {
         'chestCm': 101.0 + 3.5 * f,
         'waistCm': 88.0 - 4.0 * f,
         'hipsCm': 99.0 - 1.5 * f,
-        'armCm': 37.0 + 1.6 * f,
-        'thighCm': 58.5 + 1.7 * f,
-        'calfCm': 38.0 + 0.6 * f,
+        'armLeftCm': 36.8 + 1.6 * f,
+        'armRightCm': 37.2 + 1.7 * f,
+        'thighLeftCm': 58.3 + 1.7 * f,
+        'thighRightCm': 58.8 + 1.6 * f,
+        'calfLeftCm': 37.9 + 0.6 * f,
+        'calfRightCm': 38.1 + 0.6 * f,
       },
   ]);
+  await putRaw('ironpeak:athleteHeightCm', '182');
 
   // --- Creatine: nearly every day for six weeks, today included ---
   await put('ironpeak:creatine:days', [

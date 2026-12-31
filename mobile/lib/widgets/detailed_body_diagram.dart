@@ -33,8 +33,8 @@ Color activationColor(double value) {
 /// subtle card backgrounds and nearly disappear against the page in light
 /// mode, far too low-contrast for a detailed illustration with fine
 /// linework that needs to read clearly in both themes.
-const Color _kSilhouetteBase = Color(0xFFC9CDD3);
-const Color _kSilhouetteOutline = Color(0xFF5B5F66);
+const Color kSilhouetteBase = Color(0xFFC9CDD3);
+const Color kSilhouetteOutline = Color(0xFF5B5F66);
 
 /// Draws the full illustrated body (see [ParsedBodyAtlas]) plus every
 /// muscle region in [activation], colored by intensity -- shared by the
@@ -57,9 +57,9 @@ class BodyDiagramPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final atlas = ParsedBodyAtlas.get(gender, front, size);
-    final fillPaint = Paint()..color = _kSilhouetteBase;
+    final fillPaint = Paint()..color = kSilhouetteBase;
     final outlinePaint = Paint()
-      ..color = _kSilhouetteOutline
+      ..color = kSilhouetteOutline
       ..style = PaintingStyle.stroke
       ..strokeWidth = size.width * 0.005;
 
@@ -89,7 +89,7 @@ class BodyDiagramPainter extends CustomPainter {
         entry.value,
         Paint()
           ..color =
-              isSelected ? accent : _kSilhouetteOutline.withValues(alpha: 0.45)
+              isSelected ? accent : kSilhouetteOutline.withValues(alpha: 0.45)
           ..style = PaintingStyle.stroke
           ..strokeWidth = size.width * (isSelected ? 0.009 : 0.0035),
       );

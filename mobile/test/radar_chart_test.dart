@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ironpeak_mobile/analytics/body_measurement_analytics.dart';
-import 'package:ironpeak_mobile/models/body_measurement_entry.dart';
 import 'package:ironpeak_mobile/theme/app_colors.dart';
 import 'package:ironpeak_mobile/widgets/radar_chart.dart';
 import 'package:ironpeak_mobile/widgets/value_entry_sheet.dart';
@@ -25,29 +23,6 @@ void main() {
 
     test('an empty chart still has one ring', () {
       expectScale(0, 1, [1]);
-    });
-  });
-
-  group('measurementSpans', () {
-    BodyMeasurementEntry entry(String date, {double? arm, double? calf, double? chest}) =>
-        BodyMeasurementEntry(date: date, armCm: arm, calfCm: calf, chestCm: chest);
-
-    test('first and latest per field, skipping entries without that field', () {
-      final spans = measurementSpans([
-        entry('2026-09-01', arm: 35, chest: 100),
-        entry('2026-09-15', calf: 38),
-        entry('2026-10-01', arm: 36.5),
-        entry('2026-10-15', chest: 102),
-      ]);
-      expect(spans[BodyMeasurementField.arm], (first: 35.0, latest: 36.5));
-      expect(spans[BodyMeasurementField.chest], (first: 100.0, latest: 102.0));
-      // Logged once: start and latest are the same value.
-      expect(spans[BodyMeasurementField.calf], (first: 38.0, latest: 38.0));
-      expect(spans.containsKey(BodyMeasurementField.waist), isFalse);
-    });
-
-    test('nothing logged, nothing to show', () {
-      expect(measurementSpans(const []), isEmpty);
     });
   });
 

@@ -443,8 +443,7 @@
   "labelArm": "Kol",
   "labelThigh": "Uyluk",
   "labelCalf": "Baldır",
-  "titleBodyShape": "Vücut Şeklin",
-  "captionBodyShapeApprox": "Kendi ölçüm eğilimine dayalı yaklaşık bir gösterim — hassas bir vücut taraması değildir.",
+  "captionBodyShapeApprox": "Boy ve kiloya göre yaklaşık. Yeşil çizgi: boyun için referans.",
   "achievementPathTotalSets": "Toplam set",
   "achievementPathTotalWorkoutMinutes": "Antrenman süresi",
   "achievementPathDistinctExercises": "Egzersiz çeşitliliği",
@@ -696,5 +695,12 @@
   "sectionMoreOptions": "Diğer seçenekler",
   "hintMoreOptions": "Not, tek taraf, kas aktivasyonu",
   "labelNote": "Not",
-  "actionAdd": "Ekle"
+  "actionAdd": "Ekle",
+  "labelHeight": "Boy",
+  "sideLeftShort": "Sol",
+  "sideRightShort": "Sağ",
+  "infoMeasureBothSides": "Değerler cm cinsinden. Kol, uyluk ve baldırı her iki taraftan ölç.",
+  "errorMeasureBothSides": "İki tarafı da gir",
+  "hintBodyHeightWeight": "Figürünü görmek için boyunu ve kilonu gir.",
+  "hintTrendNeedsMore": "Gidişat bir sonraki ölçümünden sonra görünür."
 }

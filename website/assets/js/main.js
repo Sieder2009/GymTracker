@@ -285,18 +285,18 @@
   /** The screens each tab offers as thumbs; the first is the tab's root. */
   var TABS = {
     training: ['training', 'calendar'],
-    strength: ['strength', 'prs', 'lift'],
+    strength: ['strength', 'body', 'prs', 'lift'],
     exercises: ['exercises', 'exercise']
   };
   var SHOT_TAB = {
     training: 'training', calendar: 'training',
-    strength: 'strength', prs: 'strength', lift: 'strength',
+    strength: 'strength', body: 'strength', prs: 'strength', lift: 'strength',
     exercises: 'exercises', exercise: 'exercises'
   };
-  /** The back stack that leads to a screen (prs is the Kraft tab scrolled). */
+  /** The back stack that leads to a screen (body and prs are the Kraft tab scrolled). */
   var SHOT_PATH = {
     training: ['training'], calendar: ['training', 'calendar'],
-    strength: ['strength'], prs: ['prs'], lift: ['prs', 'lift'],
+    strength: ['strength'], body: ['body'], prs: ['prs'], lift: ['prs', 'lift'],
     exercises: ['exercises'], exercise: ['exercises', 'exercise']
   };
   /** The tap target that opens a screen, focused again on the way back. */
@@ -305,9 +305,10 @@
     training: { de: 'Startbildschirm: Trainingskalender, Kreatin-Tracker und der Plan für Samstag', en: "Home screen: training calendar, creatine tracker and Saturday's plan" },
     calendar: { de: 'Trainingskalender: 129 Workouts im letzten Jahr, aktuelle und beste Serie', en: 'Training calendar: 129 workouts in the last year, current and best streak' },
     strength: { de: 'Kraft-Tab: Gesamtrang Demigod III mit Kristallabzeichen und Körpergewicht', en: 'Strength tab: overall rank Demigod III with its crystal badge, and bodyweight' },
+    body: { de: 'Kraft-Tab: Körpermaße auf der Körperfigur, links und rechts, mit Verlauf', en: 'Strength tab: body measurements on the figure, left and right, with history' },
     prs: { de: 'Kraft-Tab: Bankdrücken, Kreuzheben und Kniebeuge mit Rängen und PR-Radar', en: 'Strength tab: bench press, deadlift and squat with ranks and a PR radar' },
     lift: { de: 'Kreuzheben: Rang Demigod II, noch 8 kg bis Demigod I, Verlauf über drei Monate', en: 'Deadlift: rank Demigod II, 8 kg to Demigod I, three months of history' },
-    exercises: { de: 'Übungen-Tab: 546 Übungen mit Muskeldiagramm, nach Kategorie filterbar', en: 'Exercises tab: 546 exercises with muscle diagrams, filterable by category' },
+    exercises: { de: 'Übungen-Tab: 5805 Übungen mit Muskeldiagramm, nach Kategorie filterbar', en: 'Exercises tab: 5805 exercises with muscle diagrams, filterable by category' },
     exercise: { de: 'Bankdrücken: Muskelaktivierung vorne – Brust 56 %, vordere Schulter und Trizeps je 22 %', en: 'Bench press: muscle activation, front – chest 56%, front delts and triceps 22% each' }
   };
   var HIT_TEXT = {
@@ -342,10 +343,14 @@
     ].concat(NAV_HITS),
     calendar: [BACK_HIT],
     strength: [
+      { key: 'down', scroll: 'body', chip: 'down', box: [32, 1336, 716, 172, 44] }
+    ].concat(NAV_HITS),
+    body: [
+      { key: 'up', scroll: 'strength', chip: 'up', box: [32, 212, 716, 150, 44] },
       { key: 'down', scroll: 'prs', chip: 'down', box: [32, 1336, 716, 172, 44] }
     ].concat(NAV_HITS),
     prs: [
-      { key: 'up', scroll: 'strength', chip: 'up', box: [32, 212, 716, 168, 44], dark: [32, 212, 716, 218, 44] },
+      { key: 'up', scroll: 'body', chip: 'up', box: [32, 212, 716, 168, 44], dark: [32, 212, 716, 218, 44] },
       { key: 'deadlift', go: 'lift', box: [278, 437, 224, 198, 30], dark: [278, 487, 224, 198, 30] }
     ].concat(NAV_HITS),
     lift: [BACK_HIT],

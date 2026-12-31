@@ -18,7 +18,7 @@ native app for Android, iOS, Windows, and macOS.** All your data stays
 ![Local-only](https://img.shields.io/badge/Data-100%25%20local-2f6feb)
 ![Latest Release](https://img.shields.io/github/v/release/Sieder2009/GymTracker?color=2f6feb&label=latest%20release)
 
-[![Website](https://img.shields.io/badge/Website-Kilo-2f6feb?style=for-the-badge&labelColor=0b1220)](https://sieder2009.github.io/GymTracker/)
+[![Website](https://img.shields.io/badge/Website-Kilo-2f6feb?style=for-the-badge&labelColor=0b1220)](https://kilo.siggidy.dev/)
 
 </div>
 
@@ -40,6 +40,7 @@ native app for Android, iOS, Windows, and macOS.** All your data stays
 - [Project structure](#project-structure)
 - [Privacy](#privacy)
 - [Credits](#credits)
+- [License](#license)
 
 ---
 
@@ -54,7 +55,7 @@ around **three main tabs**, so you don't need to search through many menus:
 |---|---|
 | **Training** | Your home screen: training calendar, creatine tracker, today's plan; choose/create/import a plan |
 | **Strength** | Bench Press / Deadlift / Squat: ranks, PRs, history, trend, DOTS, body measurements, plus 1RM, plate and calorie calculators |
-| **Exercises** | A searchable database of 546 exercises with muscle diagrams and demo animations |
+| **Exercises** | A searchable database of 5,805 exercises with muscle diagrams, 354 of them with demo animations |
 
 The calendar, photo gallery, settings, backup, theme, and language are
 **not** extra tabs at the bottom. They live together in one ⋮ menu at the
@@ -67,13 +68,15 @@ top left; when an update is available it turns into a "↑ vX.Y.Z" button.
 
 <table>
 <tr>
-<td width="33%"><img src="screenshots/screenshot-training.png" alt="Home screen: training calendar, creatine tracker and today's plan"/></td>
-<td width="33%"><img src="screenshots/screenshot-strength.png" alt="Strength tab: overall rank with its crystal badge, and the bodyweight log"/></td>
-<td width="33%"><img src="screenshots/screenshot-exercises.png" alt="Exercise database with 546 exercises and their muscle diagrams"/></td>
+<td width="25%"><img src="screenshots/screenshot-training.png" alt="Home screen: training calendar, creatine tracker and the day's plan"/></td>
+<td width="25%"><img src="screenshots/screenshot-strength.png" alt="Strength tab: overall rank with its crystal badge, and the bodyweight log"/></td>
+<td width="25%"><img src="screenshots/screenshot-body.png" alt="Body measurements on a body figure, left and right, with their history"/></td>
+<td width="25%"><img src="screenshots/screenshot-exercises.png" alt="Exercise database with 5,805 exercises and their muscle diagrams"/></td>
 </tr>
 <tr>
 <td align="center"><sub><b>Training</b></sub></td>
 <td align="center"><sub><b>Strength</b></sub></td>
+<td align="center"><sub><b>Body measurements</b></sub></td>
 <td align="center"><sub><b>Exercises</b></sub></td>
 </tr>
 </table>
@@ -150,8 +153,7 @@ top left; when an update is available it turns into a "↑ vX.Y.Z" button.
   it (`widgets/exercise_analytics_section.dart`). Saved something wrong?
   Tap the entry to correct its weight and sets or delete it; the working
   weight for next time follows (`widgets/history_entry_sheet.dart`).
-- **Animated exercise demos.** 354 of the 546 exercises in the database
-  show a short animation of how the movement is done: in the Exercises
+- **Animated exercise demos.** 354 exercises show a short animation of how the movement is done: in the Exercises
   tab, in the exercise editor, during a guided workout, and as an
   "up next" preview while you rest. The animations are third-party media
   that the app loads on demand and never bundles. See
@@ -184,11 +186,14 @@ lift's own page. The three calculators sit in its ⋮ menu.
   many kilograms are still missing. Built on bodyweight-relative strength
   standards (`data/lift_rank.dart`, `data/strength_standards.dart`).
   Ranks need a logged bodyweight.
-- Log your bodyweight, your **body measurements** (chest, waist, hips,
-  arm, thigh, calf — a trend chart per field and a radar chart of first
-  vs. latest value) and your PRs. The three PRs also appear as a
-  **radar chart** on one shared kg scale, with one place to enter all
-  three at once.
+- Log your bodyweight, your **body measurements** and your PRs.
+  Measurements are entered right on a body figure — chest, waist, hips, and
+  arm, thigh and calf on the left and right — and shown there with their
+  change and a history chart per body part. From your height and weight the
+  figure shows roughly how you look, with a green outline as the guide for
+  your height and a colour bar, without a verdict in words. The three PRs
+  also appear as a **radar chart** on one shared kg scale, with one place to
+  enter all three at once.
 - Total (Bench+Deadlift+Squat) and **DOTS score** for anyone who wants the
   bodyweight-normalized comparison number competitive powerlifters use
   (`data/dots_score.dart`).
@@ -213,10 +218,15 @@ lift's own page. The three calculators sit in its ⋮ menu.
 <a id="exercise-database"></a>
 ### <img src="https://api.iconify.design/lucide:database.svg?color=%232f6feb" width="20" height="20" alt=""/> Exercise database
 
-- 546 exercises, sorted by category (chest/back/shoulders/legs/arms/
+- 5,805 exercises, sorted by category (chest/back/shoulders/legs/arms/
   core/cardio), searchable and filterable by muscle in the "Exercises"
-  tab. Each one has a muscle activation mapping based on exercise science
-  (`lib/data/exercise_muscle_map.dart`).
+  tab.
+- 546 of them are Kilo's own list (`mobile/assets/exercises.json`, fetched
+  live from GitHub), each with a muscle activation mapping based on exercise
+  science (`lib/data/exercise_muscle_map.dart`).
+- The other 5,259 come from
+  [openGym](#opengym-exercise-data), ship inside the app and have muscle
+  maps but no animations or form tips.
 - An exercise's page shows the **muscles worked** first, then the demo
   animation, then the how-to text under a "?" header with a video link
   below it.
@@ -436,6 +446,22 @@ mapping, the split of the deltoid into front/side heads and of
 "upper-back" into upper back/lats, the activation color scale, the
 hit-testing, and the caching are original work for this project.
 
+<a id="opengym-exercise-data"></a>
+### openGym exercise data (AGPL-3.0, parts MIT)
+
+`mobile/assets/exercises_opengym.json` is converted by
+`mobile/tool/import_opengym.dart` from the exercise catalogue of
+[openGym](https://github.com/DuarteSantos8/openGym): names, categories and
+muscles only, no pictures or instructions.
+
+The newer entries, the muscle-map corrections and all translations (the
+German names included) are openGym's, under the **GNU AGPL v3.0**. The
+English names and muscles of its original entries come from
+[ExerciseDB](https://exercisedb.dev/) v1 through
+[hasaneyldrm/exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset),
+under the MIT license. Both texts and the details are in
+[`exercises_opengym.LICENSE.md`](mobile/assets/exercises_opengym.LICENSE.md).
+
 <a id="exercise-animations"></a>
 ### Exercise animations (third-party, not part of this repository)
 
@@ -465,3 +491,14 @@ The assignment of Kilo's exercises to the animations
 (`mobile/lib/data/exercise_gifs.dart`) and all of the loading, caching
 and display code are original work for this project. No code was copied
 from openGym or the dataset.
+
+<a id="license"></a>
+## <img src="https://api.iconify.design/lucide:scale.svg?color=%232f6feb" width="20" height="20" alt=""/> License
+
+Kilo, Copyright (C) 2026 Sieder2009 and contributors, is free software under
+the **GNU Affero General Public License v3.0** — see [`LICENSE`](LICENSE).
+
+Third-party parts keep their own licences: the
+[openGym exercise data](#opengym-exercise-data) (AGPL-3.0, parts MIT), the
+body figure (MIT), the website fonts (OFL) and icons (ISC). The
+[exercise animations](#exercise-animations) are not part of this repository.

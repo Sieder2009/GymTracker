@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ironpeak.siggidy.dev/sitemap.xml
+Sitemap: https://kilo.siggidy.dev/sitemap.xml

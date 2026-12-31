@@ -10,6 +10,7 @@ on:
     paths:
       - 'website/**'
       - 'mobile/assets/exercises.json'
+      - 'mobile/assets/exercises_opengym.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch: {}
 
@@ -52,7 +53,7 @@ jobs:
             echo "$FILES" | xargs sed -i "s#__SITE_URL__#${SITE_URL}#g"
           fi
 
-          COUNT="$(jq '.exercises | length' mobile/assets/exercises.json)"
+          COUNT="$(jq -s '[.[].exercises | length] | add' mobile/assets/exercises.json mobile/assets/exercises_opengym.json)"
           if [[ "$COUNT" =~ ^[0-9]+$ ]] && (( COUNT > 0 )); then
             sed -i -E "s#(data-exercise-count>)[0-9]+#\1${COUNT}#g" _site/index.html
           fi

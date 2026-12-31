@@ -2,7 +2,8 @@
 
 The presentation site for the app, in German and English, light and dark.
 Plain HTML, CSS and JavaScript — **no build step, no libraries**. It is
-served straight from this folder (Vercel, `https://ironpeak.siggidy.dev/`);
+served straight from this folder (Vercel, `https://kilo.siggidy.dev/`; the old
+`ironpeak.siggidy.dev` redirects there);
 [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) can publish
 the same folder to GitHub Pages.
 
@@ -91,7 +92,9 @@ node website/tools/extract-body.mjs
 
 - `assets/img/screens/*-{light,dark}-780.webp` — captures from the Android
   emulator (Pixel 7) with the demo data from `mobile/tool/seed_demo_data.dart`
-  (German), status bar in demo mode (9:41). Dark mode is the system's dark
+  (German), status bar in demo mode (9:41), built with `--build-name` set to
+  the coming release so the version pill matches. `body-*` is the Kraft tab
+  scrolled to the body measurements. Dark mode is the system's dark
   mode at app start. Exercise names exist in German only, so there is no
   English set.
 - `assets/img/ranks/*.webp` and `flame-*.webp` — rendered from
@@ -126,9 +129,10 @@ from [lucide.dev](https://lucide.dev) into a new `<symbol id="i-name">`.
 
 Vercel serves this folder as it is, so absolute URLs (canonical, `og:image`,
 sitemap, robots, the 404 page) are written out as
-`https://ironpeak.siggidy.dev/`. The exercise count (546) is in the HTML
-too; `pages.yml` refreshes it from `mobile/assets/exercises.json` when it
-builds the GitHub Pages copy.
+`https://kilo.siggidy.dev/`. The exercise count (5805) is in the HTML and in
+`main.js` too; `pages.yml` refreshes the HTML from
+`mobile/assets/exercises.json` plus `exercises_opengym.json` when it builds
+the GitHub Pages copy.
 
 ## Files
 

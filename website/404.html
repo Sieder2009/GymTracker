@@ -8,19 +8,19 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#010409" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="https://ironpeak.siggidy.dev/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://kilo.siggidy.dev/assets/img/favicon.svg" type="image/svg+xml">
 <!-- Served for every missing path, at any depth, so nothing here may use
      relative URLs: styles are inline and links use the site's address. -->
 <style>
   @font-face {
     font-family: "Sora";
-    src: url("https://ironpeak.siggidy.dev/assets/fonts/sora-latin.woff2") format("woff2");
+    src: url("https://kilo.siggidy.dev/assets/fonts/sora-latin.woff2") format("woff2");
     font-weight: 100 800;
     font-display: swap;
   }
   @font-face {
     font-family: "Inter";
-    src: url("https://ironpeak.siggidy.dev/assets/fonts/inter-latin.woff2") format("woff2");
+    src: url("https://kilo.siggidy.dev/assets/fonts/inter-latin.woff2") format("woff2");
     font-weight: 100 900;
     font-display: swap;
   }
@@ -87,7 +87,7 @@
     <span data-l="de">Diese Seite gibt es nicht. Kein Grund, den Satz abzubrechen – zurück zur Startseite.</span>
     <span data-l="en">This page doesn't exist. No reason to drop the set – back to the start.</span>
   </p>
-  <a href="https://ironpeak.siggidy.dev/" data-home>
+  <a href="https://kilo.siggidy.dev/" data-home>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
     <span data-l="de">Zur Startseite</span><span data-l="en">Back to the start</span>
   </a>
@@ -111,7 +111,7 @@
     document.title = lang === 'de' ? '404 – Seite nicht gefunden · Kilo' : '404 – Page not found · Kilo';
     // Local preview or a github.io project page: link to this site's root.
     var home = document.querySelector('[data-home]');
-    if (home && location.hostname !== 'ironpeak.siggidy.dev') {
+    if (home && location.hostname !== 'kilo.siggidy.dev') {
       var parts = location.pathname.split('/');
       home.setAttribute('href', /\.github\.io$/.test(location.hostname) && parts[1] ? '/' + parts[1] + '/' : '/');
     }

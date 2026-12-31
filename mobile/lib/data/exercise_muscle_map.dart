@@ -9,7 +9,7 @@ import '../models/muscle_group.dart';
 /// adds later — even one this table has never seen — still gets a
 /// reasonable, non-empty diagram instead of a blank one.
 Map<MuscleGroup, double> muscleActivationForExercise(ExerciseTemplate ex) {
-  return _byId[ex.id] ?? _categoryDefault(ex.category);
+  return _byId[ex.id] ?? ex.muscles ?? _categoryDefault(ex.category);
 }
 
 /// Whether [ex] meaningfully trains [target] -- the query behind the

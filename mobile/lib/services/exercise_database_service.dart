@@ -28,6 +28,12 @@ class ExerciseDatabaseService {
     return _parse(raw);
   }
 
+  /// The exercises converted from openGym's catalogue. Bundled only and never
+  /// fetched, so the list above, which installs download from GitHub, stays
+  /// small. Their licence differs: `assets/exercises_opengym.LICENSE.md`.
+  Future<List<ExerciseTemplate>> loadBundledExtra() async =>
+      _parse(await rootBundle.loadString('assets/exercises_opengym.json'));
+
   List<ExerciseTemplate> _parse(String raw) {
     final decoded = jsonDecode(raw) as Map<String, dynamic>;
     final list = decoded['exercises'] as List;

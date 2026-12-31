@@ -45,6 +45,10 @@ class _OfflineDatabase extends ExerciseDatabaseService {
 
   @override
   Future<List<ExerciseTemplate>> loadBundled() async => templates;
+
+  @override
+  Future<List<ExerciseTemplate>> loadBundledExtra() async =>
+      const [ExerciseTemplate(id: 'opengym_1', name: 'Nur aus openGym', category: 'arms')];
 }
 
 void main() {
@@ -137,6 +141,8 @@ void main() {
     expect(clipboard, contains('"Einstellungen" → "KI-TRAININGSPLAN" → "Plan von der KI einfügen"'));
     expect(clipboard, contains('Bankdrücken | Schrägbankdrücken'));
     expect(clipboard, contains('Meine Spezialübung (arms)'));
+    // thousands of openGym names would make the prompt too long to paste
+    expect(clipboard, isNot(contains('Nur aus openGym')));
     expect(clipboard, contains('ABOUT ME'));
     expect(toast.message, 'Kopiert – jetzt in ChatGPT, Claude oder Gemini einfügen');
 

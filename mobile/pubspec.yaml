@@ -49,4 +49,8 @@ flutter:
   assets:
     - .env
     - assets/exercises.json
+    - assets/exercises_opengym.json
+    # Shipped with the data they license (MIT wants its notice in every copy).
+    - assets/exercises_opengym.LICENSE.md
+    - assets/exercises_opengym.LICENSE-AGPL-3.0.txt
     - assets/plan_templates.json

@@ -39,7 +39,12 @@ ExerciseArchetype _categoryDefault(String category) {
 /// `exercise_muscle_map.dart`'s `_categoryDefault` -- a category-level
 /// default refined by a few common name keywords, never a claim of
 /// per-exercise accuracy.
-ExerciseArchetype archetypeForExercise(ExerciseTemplate ex) {
+///
+/// Null for the openGym entries: their German names carry none of the
+/// keywords below, and the category alone would often give advice for another
+/// movement (a reverse fly is no press, a hamstring stretch no squat).
+ExerciseArchetype? archetypeForExercise(ExerciseTemplate ex) {
+  if (ex.id.startsWith('opengym_')) return null;
   final name = ex.name.toLowerCase();
   if (name.contains('deadlift') ||
       name.contains('rdl') ||

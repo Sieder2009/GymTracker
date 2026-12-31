@@ -52,7 +52,9 @@ Future<void> copyAiPlanPrompt(BuildContext context) async {
   final toast = context.read<ToastProvider>();
   final storage = context.read<StorageService>();
   final custom = context.read<CustomExercisesProvider>().templates;
-  var exercises = context.read<ExerciseDatabaseProvider>().exercises;
+  // The shared list alone: the prompt prints every name, and with the openGym
+  // entries it would be far too long to paste into a chat.
+  var exercises = context.read<ExerciseDatabaseProvider>().coreExercises;
   final profile = aiPromptIncludesMyData(storage) ? _profile(context) : null;
   final language = aiPromptLanguageName(Localizations.localeOf(context).languageCode);
   final barWeightKg = context.read<BarWeightProvider>().barWeightKg;
@@ -104,7 +106,8 @@ AiPromptProfile _profile(BuildContext context) {
 Future<AiPlanImportResult> parseAiPlanForApp(BuildContext context, String text) async {
   final t = AppLocalizations.of(context)!;
   final custom = context.read<CustomExercisesProvider>();
-  var exercises = context.read<ExerciseDatabaseProvider>().exercises;
+  final database = context.read<ExerciseDatabaseProvider>();
+  var exercises = database.coreExercises;
   if (exercises.isEmpty && text.trim().isNotEmpty) {
     try {
       exercises = await ExerciseDatabaseService().loadBundled();
@@ -114,7 +117,7 @@ Future<AiPlanImportResult> parseAiPlanForApp(BuildContext context, String text) 
   }
   return parseAiPlan(
     text,
-    library: [...exercises, ...custom.templates],
+    library: [...exercises, ...custom.templates, ...database.extraExercises],
     customActivation: {
       for (final c in custom.items)
         if (c.activation case final activation?) c.template.id: activation,

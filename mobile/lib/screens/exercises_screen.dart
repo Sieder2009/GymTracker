@@ -278,10 +278,12 @@ class _ExerciseDetailSheetState extends State<_ExerciseDetailSheet> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text(exerciseGuideText(t, archetype), style: const TextStyle(height: 1.4)),
-                const SizedBox(height: 8),
-                Text(t.captionExerciseGuide, style: TextStyle(color: colors.mut, fontSize: 11)),
-                const SizedBox(height: 14),
+                if (archetype != null) ...[
+                  Text(exerciseGuideText(t, archetype), style: const TextStyle(height: 1.4)),
+                  const SizedBox(height: 8),
+                  Text(t.captionExerciseGuide, style: TextStyle(color: colors.mut, fontSize: 11)),
+                  const SizedBox(height: 14),
+                ],
                 _VideoLink(
                   label: t.actionWatchTutorial,
                   onTap: () =>
